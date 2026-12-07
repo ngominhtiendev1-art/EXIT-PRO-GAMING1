@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXIT PRO GAMING</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:22px;
+ background:#090b18;color:white;
+ font-family:Arial,sans-serif;
+}
+.container{max-width:650px;margin:auto}
+.logo{color:#53e5ff;font-weight:bold;letter-spacing:3px}
+h1{font-size:36px}
+h1 span{color:#53e5ff}
+p{color:#9ba9c8;line-height:1.5}
+.card{
+ background:#151c31;
+ border:1px solid #293653;
+ border-radius:18px;
+ padding:20px;margin:15px 0;
+}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#202944;padding:15px;border-radius:13px}
+.value{font-size:29px;font-weight:bold;margin-top:12px}
+button,select{
+ width:100%;padding:14px;border-radius:12px;
+ border:0;font-size:16px;margin-top:12px;
+}
+button{
+ background:linear-gradient(90deg,#714cff,#287eea);
+ color:white;font-weight:bold;
+}
+select{background:#202944;color:white}
+.small{font-size:12px;color:#9ba9c8}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="logo">EXIT PRO GAMING</div>
+<h1>EXIT PRO <span>GAMING</span></h1>
+<p>Gaming Network Monitor</p>
+
+<div class="card">
+<h2>LAST ISLAND OF SURVIVAL</h2>
+<p>Server: ASIA</p>
+<p>Device: iPhone</p>
+<p>Network: Wi-Fi / Cellular</p>
+</div>
+
+<div class="stats">
+<div class="stat">
+<div class="small">LATENCY</div>
+<div class="value" id="ping">-- ms</div>
+</div>
+<div class="stat">
+<div class="small">JITTER</div>
+<div class="value" id="jitter">-- ms</div>
+</div>
+<div class="stat">
+<div class="small">FAILED TESTS</div>
+<div class="value" id="loss">--%</div>
+</div>
+<div class="stat">
+<div class="small">STATUS</div>
+<div class="value" id="status">READY</div>
+</div>
+</div>
+
+<div class="card">
+<h2>NETWORK TEST</h2>
+<select id="server">
+<option value="https://www.cloudflare.com/cdn-cgi/trace">Cloudflare</option>
+<option value="https://www.google.com/generate_204">Google</option>
+</select>
+<button id="start" onclick="testNetwork()">START TEST</button>
+<p id="message">Nhấn START TEST để kiểm tra kết nối.</p>
+</div>
+
+<div class="card">
+<h3>EXIT PRO GAMING</h3>
+<p>Phiên bản thử nghiệm 1.0</p>
+<p class="small">
+Đây là công cụ đo thời gian phản hồi HTTPS.
+Không phải ping trực tiếp máy chủ game và
+chưa có chức năng VPN đổi tuyến mạng.
+</p>
+</div>
+
+</div>
+
+<script>
+async function testNetwork(){
+ const btn=document.getElementById("start");
+ const url=document.getElementById("server").value;
+ const times=[];
+ let failed=0;
+
+ btn.disabled=true;
+ document.getElementById("status").textContent="TEST";
+ document.getElementById("message").textContent="Đang kiểm tra...";
+
+ for(let i=0;i<5;i++){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),5000);
+  const start=performance.now();
+
+  try{
+   await fetch(url+"?t="+Date.now()+"-"+i,{
+    mode:"no-cors",
+    cache:"no-store",
+    signal:controller.signal
+   });
+   times.push(performance.now()-start);
+  }catch(error){
+   failed++;
+  }
+  clearTimeout(timeout);
+ }
+
+ const avg=times.length?
+  times.reduce((a,b)=>a+b,0)/times.length:null;
+
+ const differences=times.slice(1).map(
+  (v,i)=>Math.abs(v-times[i])
+ );
+
+ const jitter=differences.length?
+  differences.reduce((a,b)=>a+b,0)/differences.length:0;
+
+ document.getElementById("ping").textContent=
+  avg===null?"--":Math.round(avg)+" ms";
+
+ document.getElementById("jitter").textContent=
+  Math.round(jitter)+" ms";
+
+ document.getElementById("loss").textContent=
+  Math.round(failed/5*100)+"%";
+
+ document.getElementById("status").textContent=
+  times.length?"ONLINE":"ERROR";
+
+ document.getElementById("message").textContent=
+  "Hoàn thành "+times.length+"/5 mẫu thử.";
+
+ btn.disabled=false;
+}
+</script>
+</body>
+</html>
