@@ -10,6 +10,7 @@ The Worker source is `worker/worker.js`. The XCloudPhone token must be stored as
 4. Open the Worker → **Edit code**. Replace the sample code with the full contents of `worker/worker.js`, then **Deploy**.
 5. Open **Settings** → **Variables and Secrets**:
    - Add a **Secret** named `XCLOUD_API_TOKEN` and paste your NEW XCloudPhone API token.
+   - Add a **Secret** named `DASHBOARD_KEY` and set a long, random password that you keep private. The dashboard will ask for this key when connected.
    - Add a **Variable** named `ALLOWED_ORIGIN` with value `https://ngominhtiendev1-art.github.io`.
 6. Save and deploy.
 
