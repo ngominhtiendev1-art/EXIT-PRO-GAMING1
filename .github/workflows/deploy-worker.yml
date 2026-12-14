@@ -23,3 +23,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy worker/worker.js --name shrill-bread-909d
+
+# Trigger deployment after repository secrets are configured.
