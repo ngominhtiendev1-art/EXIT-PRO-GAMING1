@@ -1,143 +1,46 @@
-
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b18">
-<title>EXIT PRO GAMING</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18"><title>EXIT AUTO FARM CLOUD</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:22px;background:#090b18;color:white;font-family:Arial,sans-serif}
-.container{max-width:650px;margin:auto}
-.logo{color:#53e5ff;font-weight:bold;letter-spacing:3px}
-h1{font-size:34px}
-h1 span{color:#53e5ff}
-p{color:#aab6d0;line-height:1.5}
-.card{background:#151c31;border:1px solid #293653;border-radius:18px;padding:20px;margin:15px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#202944;padding:15px;border-radius:13px}
-.value{font-size:27px;font-weight:bold;margin-top:12px}
-button,select{width:100%;padding:15px;border-radius:12px;font-size:16px;margin-top:12px}
-button{border:0;background:linear-gradient(90deg,#714cff,#287eea);color:white;font-weight:bold}
-button:disabled{opacity:.5}
-select{background:#202944;color:white;border:1px solid #394969}
-.small{font-size:12px;color:#9ba9c8}
-</style>
-</head>
-<body>
-<div class="container">
-<div class="logo">EXIT PRO GAMING</div>
-<h1>EXIT PRO <span>GAMING</span></h1>
-<p>Gaming Network Monitor</p>
-
-<div class="card">
-<h2>LAST ISLAND OF SURVIVAL</h2>
-<p>Server: ASIA</p>
-<p>Device: iPhone</p>
-<p>Mode: Network Monitor</p>
+*{box-sizing:border-box}body{margin:0;background:#090b18;color:#eef3ff;font:15px Arial,sans-serif;padding:18px}.wrap{max-width:760px;margin:auto}.brand{color:#5ce5ff;font-weight:800;letter-spacing:3px;font-size:13px}h1{font-size:30px;margin:10px 0}h1 span{color:#6f79ff}.muted{color:#9cabc9;line-height:1.5}.card{background:#151d32;border:1px solid #2a3858;border-radius:17px;padding:17px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#202b46;border-radius:12px;padding:13px}.small{font-size:12px;color:#9cabc9}.value{font-size:20px;font-weight:700;margin-top:8px;overflow-wrap:anywhere}label{display:block;color:#aab8d5;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;background:#0d1426;color:#fff;border:1px solid #394969;border-radius:10px;padding:13px;font-size:14px}textarea{min-height:115px;font-family:monospace;resize:vertical}button{border:0;border-radius:11px;padding:14px 16px;font-weight:700;color:white;background:linear-gradient(90deg,#7652ff,#277fe9);width:100%;margin-top:10px;font-size:15px}button.secondary{background:#293650}button.stop{background:#9c304d}button:disabled{opacity:.45}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pill{display:inline-block;background:#243c42;color:#7df0c1;padding:5px 9px;border-radius:20px;font-size:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#c4d0e8;font-size:12px;max-height:240px;overflow:auto}.hint{font-size:12px;color:#f4c879;line-height:1.5}.hide{display:none}@media(max-width:480px){body{padding:12px}.grid{gap:8px}.card{padding:14px}h1{font-size:25px}}
+</style></head>
+<body><main class="wrap">
+<div class="brand">EXIT PRO GAMING / CLOUD CONTROL</div><h1>EXIT AUTO <span>FARM CLOUD</span></h1>
+<p class="muted">Bảng điều khiển Android Cloud cho Last Island of Survival. Kết nối Worker riêng; token XCloudPhone chỉ nằm trong Worker Secret.</p>
+<section class="card">
+<div class="row"><div><label>Worker URL</label><input id="worker" value="https://shrill-bread-909d.ngominhtiendev1.workers.dev" autocapitalize="off"></div><div><label>Dashboard key</label><input id="key" type="password" placeholder="Nhập DASHBOARD_KEY" autocomplete="off"></div></div>
+<button id="connect">KẾT NỐI / LÀM MỚI</button><p id="msg" class="muted">Chưa kết nối.</p>
+</section>
+<div class="grid">
+<div class="stat"><div class="small">KẾT NỐI WORKER</div><div class="value" id="health">OFFLINE</div></div>
+<div class="stat"><div class="small">TRẠNG THÁI AUTO FLOW</div><div class="value" id="state">CHƯA RÕ</div></div>
+<div class="stat"><div class="small">THIẾT BỊ CLOUD</div><div class="value" id="deviceCount">—</div></div>
+<div class="stat"><div class="small">AUTO FLOW</div><div class="value" id="flowCount">—</div></div>
 </div>
-
-<div class="stats">
-<div class="stat"><div class="small">LATENCY</div><div class="value" id="ping">-- ms</div></div>
-<div class="stat"><div class="small">JITTER</div><div class="value" id="jitter">-- ms</div></div>
-<div class="stat"><div class="small">FAILED TESTS</div><div class="value" id="loss">--%</div></div>
-<div class="stat"><div class="small">STATUS</div><div class="value" id="status">READY</div></div>
-</div>
-
-<div class="card">
-<h2>NETWORK TEST</h2>
-<select id="server">
-<option value="cloudflare">Cloudflare</option>
-<option value="google">Google</option>
-</select>
-<button id="start" type="button">TEST PING</button>
-<p id="message">Nhấn TEST PING để bắt đầu.</p>
-</div>
-
-<div class="card">
-<h3>EXIT PRO GAMING</h3>
-<p class="small">Phiên bản 1.1 – iOS Web</p>
-<p class="small">Đo thời gian phản hồi HTTPS. Kết quả không phải ping trực tiếp máy chủ Last Island và không thay đổi đường truyền game.</p>
-</div>
-</div>
-
+<section class="card"><h2>Thiết bị thuê</h2><div id="sessions" class="muted">Chưa tải dữ liệu.</div></section>
+<section class="card"><h2>Danh sách Auto Flow</h2><div id="flows" class="muted">Chưa tải dữ liệu.</div></section>
+<section class="card"><h2>Chạy Auto Flow</h2>
+<label>Thời lượng phiên</label><select id="duration"><option value="10">10 phút</option><option value="20">20 phút</option><option value="30">30 phút</option></select>
+<label>Flow ID / tên flow (lấy từ danh sách phía trên)</label><input id="flowId" placeholder="Nhập ID Auto Flow">
+<label>Device / Rental Session ID</label><input id="sessionId" placeholder="Nhập ID thiết bị cloud">
+<label>JSON yêu cầu API XCloudPhone</label><textarea id="payload" spellcheck="false" placeholder='Dán đúng JSON theo tài liệu API XCloudPhone. Không nhập API token vào đây.'></textarea>
+<p class="hint">Lưu ý: cấu trúc POST /renters/auto-flow-runs cần đúng schema của tài khoản XCloudPhone. Dashboard không tự đoán trường JSON để tránh chạy nhầm flow hoặc thiết bị.</p>
+<div class="row"><button id="start" disabled>START AUTO FARM</button><button id="stop" class="stop" disabled>STOP RUN</button></div>
+</section>
+<section class="card"><div class="row"><h2>Nhật ký chạy</h2><button id="refreshRuns" class="secondary">LÀM MỚI</button></div><div id="runs" class="muted">Chưa tải dữ liệu.</div></section>
+<section class="card"><h3>Trạng thái triển khai</h3><p class="muted">Dashboard đã được nối với các API đọc dữ liệu của Worker. Lệnh START chỉ hoạt động khi Worker đã deploy, Dashboard key hợp lệ và JSON đúng schema XCloudPhone. STOP sẽ hủy run đang chọn.</p><p class="small">EXIT AUTO FARM CLOUD · build 1.0</p></section>
+</main>
 <script>
-const $=id=>document.getElementById(id);
-
-function measure(url){
- return new Promise((resolve,reject)=>{
-  const img=new Image();
-  const start=performance.now();
-  let finished=false;
-  const timer=setTimeout(()=>finish(false),8000);
-
-  function finish(ok){
-   if(finished)return;
-   finished=true;
-   clearTimeout(timer);
-   img.onload=null;
-   img.onerror=null;
-   if(ok)resolve(performance.now()-start);
-   else reject(new Error("Timeout"));
-  }
-
-  img.onload=()=>finish(true);
-  img.onerror=()=>finish(true);
-  img.src=url+"?t="+Date.now()+"-"+Math.random();
- });
-}
-
-async function testNetwork(){
- const btn=$("start");
- btn.disabled=true;
- btn.textContent="ĐANG TEST...";
- $("status").textContent="TEST";
- $("message").textContent="Đang kiểm tra 5 lần...";
-
- const host=$("server").value;
- const url=host==="google"
-  ?"https://www.google.com/favicon.ico"
-  :"https://www.cloudflare.com/favicon.ico";
-
- let samples=[];
- let failed=0;
-
- try{
-  for(let i=0;i<5;i++){
-   try{
-    const result=await measure(url);
-    samples.push(result);
-   }catch(e){
-    failed++;
-   }
-  }
-
-  if(samples.length===0){
-   throw new Error("Không kết nối được. Hãy kiểm tra Internet hoặc đổi máy chủ.");
-  }
-
-  const avg=samples.reduce((a,b)=>a+b,0)/samples.length;
-  const changes=samples.slice(1).map((v,i)=>Math.abs(v-samples[i]));
-  const jitter=changes.length
-   ?changes.reduce((a,b)=>a+b,0)/changes.length:0;
-
-  $("ping").textContent=Math.round(avg)+" ms";
-  $("jitter").textContent=Math.round(jitter)+" ms";
-  $("loss").textContent=Math.round(failed/5*100)+"%";
-  $("status").textContent="ONLINE";
-  $("message").textContent="Hoàn thành "+samples.length+"/5 mẫu kiểm tra.";
- }catch(error){
-  $("status").textContent="ERROR";
-  $("message").textContent=error.message;
- }finally{
-  btn.disabled=false;
-  btn.textContent="TEST PING";
- }
-}
-
-$("start").addEventListener("click",testNetwork);
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let activeRun=null;let lastRuns=[];
+function base(){return $('worker').value.trim().replace(/\/$/,'')}
+function headers(){return {'Content-Type':'application/json','X-Dashboard-Key':$('key').value.trim()}}
+function log(s){$('msg').textContent=s}
+async function api(path,opts={}){const r=await fetch(base()+path,{...opts,headers:{...headers(),...(opts.headers||{})}});const t=await r.text();let d;try{d=JSON.parse(t)}catch{d={raw:t}}if(!r.ok)throw new Error(d.error||d.message||('HTTP '+r.status));return d}
+function showList(target,data){const el=$(target);if(!data){el.textContent='Không có dữ liệu.';return}const arr=Array.isArray(data)?data:(data.data||data.items||data.results||data.runs||data.sessions||data.flows||[]);if(!arr.length){el.textContent='Chưa có mục nào được trả về.';return}el.innerHTML='';arr.slice(0,30).forEach((x)=>{const d=document.createElement('div');d.className='card';d.style.margin='8px 0';const id=x.id||x._id||x.uuid||'—';const name=x.name||x.title||x.flow_name||x.device_name||x.status||'Mục dữ liệu';d.innerHTML='<b></b><div class="small"></div>';d.querySelector('b').textContent=name;d.querySelector('.small').textContent='ID: '+id+' · '+(x.status||x.state||'');d.addEventListener('click',()=>{if(target==='flows')$('flowId').value=id;if(target==='sessions')$('sessionId').value=id;if(target==='runs'&&id!=='—')activeRun=id;});el.appendChild(d)})}
+async function load(){try{$('health').textContent='...';const h=await api('/api/health');$('health').textContent=h.ok?'ONLINE':'UNKNOWN';const [s,f,r]=await Promise.all([api('/api/sessions'),api('/api/flows'),api('/api/runs')]);showList('sessions',s);showList('flows',f);showList('runs',r);const sa=Array.isArray(s)?s:(s.data||s.items||s.sessions||[]);const fa=Array.isArray(f)?f:(f.data||f.items||f.flows||[]);lastRuns=Array.isArray(r)?r:(r.data||r.items||r.runs||[]);$('deviceCount').textContent=sa.length;$('flowCount').textContent=fa.length;$('state').textContent=lastRuns.some(x=>/run|process|active/i.test(x.status||''))?'ĐANG CÓ RUN':'SẴN SÀNG';activeRun=(lastRuns.find(x=>/run|process|active/i.test(x.status||''))||{}).id||activeRun;$('start').disabled=false;$('stop').disabled=!activeRun;log('Đã kết nối và tải dữ liệu XCloudPhone.')}catch(e){$('health').textContent='ERROR';$('state').textContent='CHƯA KẾT NỐI';$('start').disabled=true;log('Lỗi kết nối: '+e.message)}}
+$('connect').onclick=load;$('refreshRuns').onclick=load;
+$('start').onclick=async()=>{try{const raw=$('payload').value.trim();if(!raw)throw new Error('Chưa có JSON API hợp lệ.');const body=JSON.parse(raw);$('start').disabled=true;const result=await api('/api/run',{method:'POST',body:JSON.stringify(body)});activeRun=result.id||result.run_id||result.data?.id||null;log('Đã gửi lệnh START. Kiểm tra trạng thái run.');await load()}catch(e){log('START chưa chạy: '+e.message)}finally{$('start').disabled=false}};
+$('stop').onclick=async()=>{if(!activeRun)return;try{await api('/api/cancel/'+encodeURIComponent(activeRun),{method:'POST',body:'{}'});log('Đã gửi yêu cầu STOP cho run '+activeRun);await load()}catch(e){log('STOP lỗi: '+e.message)}};
+</script></body></html>
