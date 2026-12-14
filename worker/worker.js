@@ -19,7 +19,7 @@ function cors(origin, env) {
   return {
     "Access-Control-Allow-Origin": ok ? origin : "null",
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Dashboard-Key",
     "Vary": "Origin"
   };
 }
