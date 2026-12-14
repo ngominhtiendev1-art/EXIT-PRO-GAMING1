@@ -35,6 +35,8 @@ export default {
     const headers = cors(origin, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (!env.XCLOUD_API_TOKEN) return json({ error: "Missing Worker Secret XCLOUD_API_TOKEN" }, 500, headers);
+    if (!env.DASHBOARD_KEY) return json({ error: "Missing Worker Secret DASHBOARD_KEY" }, 500, headers);
+    if (request.headers.get("X-Dashboard-Key") !== env.DASHBOARD_KEY) return json({ error: "Unauthorized dashboard access" }, 401, headers);
     if (origin && headers["Access-Control-Allow-Origin"] === "null") return json({ error: "Origin not allowed" }, 403, headers);
 
     const url = new URL(request.url);
