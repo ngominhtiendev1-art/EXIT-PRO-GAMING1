@@ -53,7 +53,7 @@ export default {
     let target = routes[path];
     const flowDetail = path.match(/^\/api\/flows\/([^/]+)$/);
     if (flowDetail && request.method === "GET") target = ["/renters/auto-flows/" + encodeURIComponent(flowDetail[1]), "GET"];
-    const uiDump = path.match(/^\/api\/runs\/([^/]+)\/ui-dump$/);
+    const runDetail = path.match(/^\/api\/runs\/([^/]+)$/);\n    if (runDetail && request.method === "GET") target = ["/renters/auto-flow-runs/" + encodeURIComponent(runDetail[1]), "GET"];\n    const uiDump = path.match(/^\/api\/runs\/([^/]+)\/ui-dump$/);
     if (uiDump && request.method === "GET") target = ["/renters/auto-flow-runs/" + encodeURIComponent(uiDump[1]) + "/ui-dump", "GET"];
     if (path === "/api/run" && request.method === "POST") target = ["/renters/auto-flow-runs", "POST"];
     if (path === "/api/flows" && request.method === "POST") target = ["/renters/auto-flows", "POST"];
