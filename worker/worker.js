@@ -18,7 +18,7 @@ function cors(origin, env) {
   const ok = allowed.includes(origin) || allowed.includes("*");
   return {
     "Access-Control-Allow-Origin": ok ? origin : "null",
-    "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+    "Access-Control-Allow-Methods": "GET,POST,PATCH,OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, X-Dashboard-Key",
     "Vary": "Origin"
   };
@@ -68,6 +68,7 @@ export default {
     let target = routes[path];
     const flowDetail = path.match(/^\/api\/flows\/([^/]+)$/);
     if (flowDetail && request.method === "GET") target = ["/renters/auto-flows/" + encodeURIComponent(flowDetail[1]), "GET"];
+    if (flowDetail && request.method === "PATCH") target = ["/renters/auto-flows/" + encodeURIComponent(flowDetail[1]), "PATCH"];
     const runDetail = path.match(/^\/api\/runs\/([^/]+)$/);
     if (runDetail && request.method === "GET") target = ["/renters/auto-flow-runs/" + encodeURIComponent(runDetail[1]), "GET"];
     const uiDump = path.match(/^\/api\/runs\/([^/]+)\/ui-dump$/);
@@ -82,7 +83,7 @@ export default {
     if (!target || request.method !== target[1]) return json({ error: "Route not found" }, 404, headers);
 
     let body;
-    if (target[1] === "POST") {
+    if (target[1] === "POST" || target[1] === "PATCH") {
       const raw = await request.text();
       if (raw.length > 20000) return json({ error: "Request too large" }, 413, headers);
       try { body = raw ? JSON.parse(raw) : {}; } catch { return json({ error: "Body must be valid JSON" }, 400, headers); }
@@ -94,9 +95,9 @@ export default {
         headers: {
           "Authorization": "Bearer " + env.XCLOUD_API_TOKEN,
           "Accept": "application/json",
-          ...(target[1] === "POST" ? { "Content-Type": "application/json" } : {})
+          ...(target[1] === "POST" || target[1] === "PATCH" ? { "Content-Type": "application/json" } : {})
         },
-        ...(target[1] === "POST" ? { body: JSON.stringify(body) } : {})
+        ...(target[1] === "POST" || target[1] === "PATCH" ? { body: JSON.stringify(body) } : {})
       });
       const responseText = await upstream.text();
       return new Response(responseText, {
