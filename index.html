@@ -34,6 +34,11 @@
 </main>
 <script>
 const $=id=>document.getElementById(id);let activeRun=null;let lastRuns=[];
+/* Remember dashboard settings on this device only; never send the key to GitHub. */
+try{$('worker').value=localStorage.getItem('exit_worker_url')||$('worker').value;$('key').value=localStorage.getItem('exit_dashboard_key')||'';}catch(e){}
+$('worker').addEventListener('input',()=>{try{localStorage.setItem('exit_worker_url',$('worker').value.trim())}catch(e){}});
+$('key').addEventListener('input',()=>{try{localStorage.setItem('exit_dashboard_key',$('key').value)}catch(e){}});
+
 function base(){return $('worker').value.trim().replace(/\/$/,'')}
 function headers(){return {'Content-Type':'application/json','X-Dashboard-Key':$('key').value.trim()}}
 function log(s){$('msg').textContent=s}
