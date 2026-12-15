@@ -41,7 +41,22 @@ export default {
 
     const url = new URL(request.url);
     const path = url.pathname;
-    if (path === "/api/health" && request.method === "GET") return json({ ok: true, service: "EXIT AUTO FARM CLOUD" }, 200, headers);
+    if (path === "/api/health" && request.method === "GET") {
+      try {
+        const probe = await fetch(API + "/auth/renters/me", {
+          method: "GET",
+          headers: { "Authorization": "Bearer " + env.XCLOUD_API_TOKEN, "Accept": "application/json" }
+        });
+        return json({
+          ok: probe.ok,
+          service: "EXIT AUTO FARM CLOUD",
+          xcloud_status: probe.status,
+          connected: probe.ok
+        }, probe.ok ? 200 : 502, headers);
+      } catch (error) {
+        return json({ ok: false, service: "EXIT AUTO FARM CLOUD", error: String(error) }, 502, headers);
+      }
+    }
 
     const routes = {
       "/api/me": ["/auth/renters/me", "GET"],
@@ -73,19 +88,23 @@ export default {
       try { body = raw ? JSON.parse(raw) : {}; } catch { return json({ error: "Body must be valid JSON" }, 400, headers); }
     }
 
-    const upstream = await fetch(API + target[0] + (target[1] === "GET" ? url.search : ""), {
-      method: target[1],
-      headers: {
-        "Authorization": "Bearer " + env.XCLOUD_API_TOKEN,
-        "Accept": "application/json",
-        ...(target[1] === "POST" ? { "Content-Type": "application/json" } : {})
-      },
-      ...(target[1] === "POST" ? { body: JSON.stringify(body) } : {})
-    });
-    const text = await upstream.text();
-    return new Response(text, {
-      status: upstream.status,
-      headers: { ...headers, "Content-Type": upstream.headers.get("Content-Type") || "application/json" }
-    });
+    try {
+      const upstream = await fetch(API + target[0] + (target[1] === "GET" ? url.search : ""), {
+        method: target[1],
+        headers: {
+          "Authorization": "Bearer " + env.XCLOUD_API_TOKEN,
+          "Accept": "application/json",
+          ...(target[1] === "POST" ? { "Content-Type": "application/json" } : {})
+        },
+        ...(target[1] === "POST" ? { body: JSON.stringify(body) } : {})
+      });
+      const responseText = await upstream.text();
+      return new Response(responseText, {
+        status: upstream.status,
+        headers: { ...headers, "Content-Type": upstream.headers.get("Content-Type") || "application/json" }
+      });
+    } catch (error) {
+      return json({ error: "XCloudPhone upstream request failed", details: String(error) }, 502, headers);
+    }
   }
 };
