@@ -56,6 +56,9 @@ export default {
     const uiDump = path.match(/^\/api\/runs\/([^/]+)\/ui-dump$/);
     if (uiDump && request.method === "GET") target = ["/renters/auto-flow-runs/" + encodeURIComponent(uiDump[1]) + "/ui-dump", "GET"];
     if (path === "/api/run" && request.method === "POST") target = ["/renters/auto-flow-runs", "POST"];
+    if (path === "/api/flows" && request.method === "POST") target = ["/renters/auto-flows", "POST"];
+    if (path === "/api/ai-flow/status" && request.method === "GET") target = ["/renters/ai-gen-flow/status", "GET"];
+    if (path === "/api/ai-flow/generate" && request.method === "POST") target = ["/renters/ai-gen-flow/generate", "POST"];
     const cancel = path.match(/^\/api\/cancel\/([^/]+)$/);
     if (cancel && request.method === "POST") target = ["/renters/auto-flow-runs/" + encodeURIComponent(cancel[1]) + "/cancel", "POST"];
 
