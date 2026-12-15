@@ -24,7 +24,7 @@
 <section class="card"><h2>Danh sách Auto Flow</h2><div id="flows" class="muted">Chưa tải dữ liệu.</div><button id="catalog" class="secondary">TẢI DANH MỤC NODE</button><pre id="catalogData">Chưa tải danh mục.</pre></section>
 <section class="card"><h2>Màn hình thiết bị / UI dump</h2><p class="muted">Chọn một lần chạy trong Nhật ký, sau đó tải ảnh/UI dump mới nhất mà XCloudPhone cung cấp.</p><button id="screen" class="secondary">TẢI MÀN HÌNH RUN ĐÃ CHỌN</button><pre id="screenData">Chưa có dữ liệu màn hình.</pre></section>
 <section class="card"><h2>Chạy Auto Flow</h2>
-<p class="hint">XCloudPhone chỉ nhận Flow ID và Device ID khi tạo run. Giới hạn chạy tối đa là 30 phút; thời lượng 10/20 phút phải được đặt bằng node Wait/flow, không gửi trường giả lên API.</p>
+<label>Thời lượng phiên</label><select id="duration"><option value="10">10 phút</option><option value="20">20 phút</option><option value="30">30 phút</option></select><p class="hint">Đã khôi phục đủ 3 lựa chọn. API tạo run chỉ nhận Flow ID và Device ID; thời lượng phải được cấu hình trong các node của Flow, không gửi trường giả lên API.</p>
 <label>Flow ID / tên flow (lấy từ danh sách phía trên)</label><input id="flowId" placeholder="Nhập ID Auto Flow">
 <label>Device ID (không phải Rental Session ID)</label><input id="sessionId" placeholder="Tự nhận từ thiết bị đã chọn">
 <p class="hint">Dashboard sẽ tự tạo yêu cầu chạy từ Flow ID và Rental Session ID bạn chọn. Không cần tự dán JSON.</p>
