@@ -47,9 +47,14 @@ export default {
       "/api/me": ["/auth/renters/me", "GET"],
       "/api/sessions": ["/renters/rental-sessions", "GET"],
       "/api/flows": ["/renters/auto-flows/search", "GET"],
+      "/api/flow-catalog": ["/renters/auto-flows/catalog", "GET"],
       "/api/runs": ["/renters/auto-flow-runs/search", "GET"]
     };
     let target = routes[path];
+    const flowDetail = path.match(/^\/api\/flows\/([^/]+)$/);
+    if (flowDetail && request.method === "GET") target = ["/renters/auto-flows/" + encodeURIComponent(flowDetail[1]), "GET"];
+    const uiDump = path.match(/^\/api\/runs\/([^/]+)\/ui-dump$/);
+    if (uiDump && request.method === "GET") target = ["/renters/auto-flow-runs/" + encodeURIComponent(uiDump[1]) + "/ui-dump", "GET"];
     if (path === "/api/run" && request.method === "POST") target = ["/renters/auto-flow-runs", "POST"];
     const cancel = path.match(/^\/api\/cancel\/([^/]+)$/);
     if (cancel && request.method === "POST") target = ["/renters/auto-flow-runs/" + encodeURIComponent(cancel[1]) + "/cancel", "POST"];
