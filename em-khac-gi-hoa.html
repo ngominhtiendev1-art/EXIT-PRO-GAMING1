@@ -119,43 +119,24 @@ function parseSubtitle(raw){
 }
 async function loadYoutubeCaptions(){
  const status=document.getElementById('status');
- status.textContent='Đang kết nối phụ đề tiếng Việt của YouTube…';
- const endpoint='https://www.youtube.com/api/timedtext?type=list&v='+ID;
- const proxies=[
-  u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
-  u=>'https://corsproxy.io/?url='+encodeURIComponent(u)
- ];
- async function getText(url){
-  let last;
-  for(const make of proxies){
-   try{const r=await fetch(make(url));if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();if(t.trim())return t;throw new Error('Phản hồi rỗng')}
-   catch(e){last=e}
-  }
-  throw last||new Error('Không kết nối được nguồn phụ đề');
- }
+ status.textContent='Đang tải phụ đề tiếng Việt tự động từ YouTube…';
+ const proxy='https://api.allorigins.win/raw?url=';
+ const endpoint='https://www.youtube.com/api/timedtext?fmt=json3&v='+ID+'&lang=vi&kind=asr';
  try{
-  const listText=await getText(endpoint);
-  const listDoc=new DOMParser().parseFromString(listText,'text/xml');
-  const tracks=[...listDoc.querySelectorAll('track')];
-  if(!tracks.length)throw new Error('YouTube không trả về danh sách track phụ đề');
-  const track=tracks.find(x=>(x.getAttribute('lang_code')||'').toLowerCase()==='vi')||tracks.find(x=>(x.getAttribute('lang_code')||'').toLowerCase().startsWith('vi'))||tracks[0];
-  const lang=track.getAttribute('lang_code')||'vi';
-  const kind=track.getAttribute('kind')||'asr';
-  const captionUrl='https://www.youtube.com/api/timedtext?v='+ID+'&lang='+encodeURIComponent(lang)+'&kind='+encodeURIComponent(kind)+'&fmt=srv1';
-  const captionText=await getText(captionUrl);
-  const doc=new DOMParser().parseFromString(captionText,'text/xml');
-  let entries=[...doc.querySelectorAll('text')].map(x=>({time:Number(x.getAttribute('start')||0),text:(x.textContent||'').replace(/\\s+/g,' ').trim()}));
-  if(!entries.length){
-   entries=[...doc.querySelectorAll('p')].map(x=>({time:Number(x.getAttribute('t')||0)/1000,text:(x.textContent||'').replace(/\\s+/g,' ').trim()}));
-  }
-  entries=entries.filter(x=>x.text&&Number.isFinite(x.time)).sort((a,b)=>a.time-b.time);
-  if(!entries.length)throw new Error('Đã kết nối nhưng định dạng phụ đề không đọc được');
+  const res=await fetch(proxy+encodeURIComponent(endpoint));
+  if(!res.ok)throw new Error('Máy chủ phụ đề không phản hồi');
+  const data=await res.json();
+  const entries=(data.events||[]).map(ev=>({
+   time:Number(ev.tStartMs||0)/1000,
+   text:(ev.segs||[]).map(seg=>seg.utf8||'').join('').replace(/\\s+/g,' ').trim()
+  })).filter(x=>x.text && x.text!=='[âm nhạc]');
+  if(!entries.length)throw new Error('YouTube không trả về nội dung phụ đề');
   lyrics=entries;
-  status.textContent='Đã nạp '+entries.length+' mốc phụ đề tiếng Việt. Nhấn PHÁT NHẠC & CHẠY CODE!';
-  message('Đã nạp phụ đề YouTube — nhấn PHÁT NHẠC & CHẠY CODE.');
+  status.textContent='Đã nạp '+entries.length+' đoạn CC tiếng Việt tự động. Nhấn phát nhạc!';
+  message('Đã nạp CC tiếng Việt — nhấn PHÁT NHẠC & CHẠY CODE.');
  }catch(err){
-  status.textContent='Chưa lấy được phụ đề tự động: '+err.message+' · Có thể thử tải .SRT/.VTT.';
-  message('Chưa đọc được dữ liệu CC. Hãy thử tải lại trang sau ít phút.');
+  status.textContent='Không tải tự động được CC: '+err.message+' · Hãy tải file .SRT/.VTT nếu có.';
+  message('Chưa lấy được dữ liệu CC. Phụ đề trong khung YouTube không tự truyền sang vùng code.');
  }
 }
 document.getElementById('subtitleFile').addEventListener('change',async e=>{
