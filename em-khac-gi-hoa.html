@@ -8,6 +8,51 @@ main{position:relative;z-index:2;width:min(760px,94vw);margin:auto;padding:clamp
 .heartBtn{border:0;background:transparent;color:inherit;cursor:pointer;display:block;margin:10px auto 18px;position:relative;width:190px;height:175px;filter:drop-shadow(0 0 24px #ff2d70)}.heart{font-size:150px;line-height:1;display:block;animation:beat .82s infinite;transform-origin:center}@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}24%{transform:scale(.98)}36%{transform:scale(1.18)}52%{transform:scale(1)}}.heartLabel{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:800;text-shadow:0 2px 8px #7b102f;pointer-events:none}
 .card{background:#260e1bd9;border:1px solid #e66c91;border-radius:20px;padding:17px;box-shadow:0 12px 40px #0006,0 0 22px #ff477533;backdrop-filter:blur(8px);margin:18px 0}.card h2{font-size:13px;letter-spacing:2px;color:#ffc1d1;margin:0 0 12px}.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#090409}.tip{font-size:12px;color:#e8a9bc;line-height:1.6}.play{border:1px solid #ff8eaf;color:#fff;background:#a91f4d;padding:12px 18px;border-radius:30px;font-weight:700;margin-top:12px}
 #modal{position:fixed;inset:0;z-index:10;background:#10050ddd;display:none;place-items:center;padding:18px;backdrop-filter:blur(12px)}#modal.show{display:grid}.modalCard{width:min(440px,100%);position:relative;text-align:center;border-radius:24px;padding:28px 18px 24px;background:linear-gradient(145deg,#53152f,#210b1a);border:1px solid #ff8eaf;box-shadow:0 0 50px #ff3c7c55}.close{position:absolute;right:12px;top:10px;border:0;background:#ffffff18;color:white;border-radius:50%;width:36px;height:36px;font-size:23px;cursor:pointer}.modalHeart{font-size:48px;animation:beat .82s infinite}.modalTitle{font-size:22px;color:#ffe1e9;margin:6px 0 16px}.date{color:#ffb4c9;font-size:13px}.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0}.unit{background:#ffffff12;border:1px solid #ffffff20;border-radius:12px;padding:12px 3px}.unit b{display:block;font-size:clamp(21px,6vw,29px);color:#fff}.unit small{font-size:10px;color:#ffc1d1}.since{font-size:12px;color:#f1bdcc;line-height:1.7}.foot{font-size:11px;color:#b8798e;margin-top:18px}
+
+/* VISUAL REDESIGN — romantic editorial / midnight champagne */
+:root{--cream:#fff4e9;--rose:#f4a6b8;--wine:#5b1834;--gold:#e8c99a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--cream);background:#100910}
+body{overflow-x:hidden;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#64253f 0%,#301322 38%,#100910 78%);position:relative}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#f8d6df 0.7px,transparent .7px);background-size:23px 23px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.fall{position:absolute;top:-18vh;left:var(--x);width:var(--w);height:var(--w);object-fit:cover;border-radius:50%;border:1px solid #f6d8c477;opacity:.68;box-shadow:0 8px 30px #0008;animation:fall var(--dur) linear var(--delay) infinite}
+.fall.word{width:auto;height:auto;max-width:80vw;color:#ffe4d4;font-family:Georgia,serif;font-size:clamp(13px,3vw,18px);font-style:italic;text-shadow:0 2px 14px #ff8ba9;white-space:nowrap;animation-name:wordfall;opacity:.85}
+.fall.emoji{width:auto;height:auto;font-size:22px}
+@keyframes fall{to{transform:translate3d(35px,125vh,0) rotate(360deg)}}@keyframes wordfall{to{transform:translate3d(-20px,125vh,0) rotate(8deg)}}
+main{position:relative;z-index:2;width:min(720px,92vw);margin:auto;padding:clamp(35px,8vh,78px) 0 42px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:#eac9b5;font:10px/1.4 system-ui,sans-serif;letter-spacing:5px;text-transform:uppercase}
+.eyebrow:before,.eyebrow:after{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow:after{transform:rotate(180deg)}
+.names{font-weight:400;font-size:clamp(38px,9vw,70px);line-height:1.08;letter-spacing:-2px;margin:22px 0 12px;color:#fff0e7;text-shadow:0 5px 35px #f5a3b555}
+.names span{color:#ed9db3!important;font-size:.78em}
+.note{font:italic 15px Georgia,serif;letter-spacing:.4px;color:#e8c5c9;margin:0 0 26px}
+.heartBtn{border:1px solid #eac9b577;background:radial-gradient(circle,#7f294c99,#35142655 62%,transparent 70%);cursor:pointer;display:block;margin:22px auto 25px;position:relative;width:210px;height:210px;border-radius:50%;box-shadow:0 0 0 10px #eac9b50a,0 0 0 22px #eac9b508,0 0 65px #e95c8b33;transition:transform .3s,box-shadow .3s}
+.heartBtn:active{transform:scale(.96)}
+.heart{font-size:116px;line-height:1;display:block;filter:drop-shadow(0 8px 20px #fa5788aa);animation:beat 1.05s infinite;transform-origin:center}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.1)}28%{transform:scale(.99)}42%{transform:scale(1.13)}58%{transform:scale(1)}}
+.heartLabel{position:absolute;inset:auto 0 30px;font:9px system-ui,sans-serif;letter-spacing:3px;color:#f9dce1;pointer-events:none}
+.card{position:relative;background:linear-gradient(145deg,#fff8f00d,#fff8f005);border:1px solid #f0d2bd55;border-radius:28px;padding:22px;box-shadow:0 22px 70px #0006,inset 0 1px #fff2;backdrop-filter:blur(18px);margin:28px 0}
+.card:before{content:"";position:absolute;inset:7px;border:1px solid #eac9b522;border-radius:22px;pointer-events:none}
+.card h2{font:10px system-ui,sans-serif;letter-spacing:4px;color:#eac9b5;margin:0 0 16px}
+.video{width:100%;aspect-ratio:16/9;border:1px solid #eac9b566;border-radius:17px;background:#090409}
+.tip{font:12px/1.7 system-ui,sans-serif;color:#d9b9c1;margin:14px 0 0}
+.play{border:1px solid #e7c39b;color:#fff4e9;background:linear-gradient(135deg,#9c3d60,#5c1c3a);padding:13px 25px;border-radius:40px;font:10px system-ui,sans-serif;letter-spacing:2px;margin-top:15px;box-shadow:0 8px 24px #0004}
+#modal{position:fixed;inset:0;z-index:10;background:#09050bdc;display:none;place-items:center;padding:18px;backdrop-filter:blur(16px)}
+#modal.show{display:grid}
+.modalCard{width:min(440px,100%);position:relative;text-align:center;border-radius:30px;padding:34px 20px 28px;background:linear-gradient(145deg,#5a213c,#24101f);border:1px solid #eac9b588;box-shadow:0 25px 90px #0009,inset 0 1px #fff3}
+.modalCard:before{content:"";position:absolute;inset:8px;border:1px solid #eac9b533;border-radius:23px;pointer-events:none}
+.close{position:absolute;right:17px;top:15px;border:1px solid #f4d6df55;background:#ffffff12;color:white;border-radius:50%;width:34px;height:34px;font-size:22px;cursor:pointer}
+.modalHeart{font-size:45px;animation:beat 1.05s infinite}
+.modalTitle{font-size:26px;font-weight:400;color:#fff0e7;margin:10px 0 18px}
+.date{color:#eac9b5;font:10px system-ui,sans-serif;letter-spacing:3px}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.unit{background:#fff9f00c;border:1px solid #eac9b544;border-radius:15px;padding:13px 3px}
+.unit b{display:block;font:clamp(23px,6vw,31px) Georgia,serif;color:#fff3e9}
+.unit small{font:9px system-ui,sans-serif;letter-spacing:1.5px;color:#eac9b5}
+.since{font:12px/1.8 system-ui,sans-serif;color:#e8c5c9}
+.foot{font:italic 12px Georgia,serif;letter-spacing:1px;color:#c99ba9;margin-top:25px}
+@media(max-width:420px){main{padding-top:42px}.card{padding:15px;border-radius:22px}.heartBtn{width:190px;height:190px}.heart{font-size:105px}}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <main><div class="eyebrow">A LITTLE LOVE STORY</div><h1 class="names">Minh Tiến <span style="color:#ff719c">❤️</span> Linh Giang</h1><p class="note">Hai trái tim · Một hành trình · Mãi bên nhau</p>
