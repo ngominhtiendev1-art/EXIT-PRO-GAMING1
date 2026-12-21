@@ -140,6 +140,34 @@ body[data-season="tet"]{background:radial-gradient(ellipse at 50% 12%,#a92c20,#5
 body[data-season="halloween"]{background:radial-gradient(ellipse at 50% 12%,#633018,#241326 55%,#090911 90%)!important}
 body[data-season="newyear"]{background:radial-gradient(ellipse at 50% 12%,#243d70,#111c3b 55%,#080b1b 90%)!important}
 
+
+/* CHRISTMAS WEDDING HALL — layered decor and visible foreground effects */
+html,body{background:#061713!important}
+body{background:radial-gradient(ellipse at 50% 20%,#285d49 0%,#15382f 44%,#061713 100%)!important}
+#seasonDecor{z-index:5!important;overflow:hidden}
+#seasonDecor .snow{z-index:5;position:absolute;top:-8vh;line-height:1;pointer-events:none;color:#fff;text-shadow:0 0 8px #dffcff,0 0 18px #fff;animation-name:realSnow;will-change:transform}
+@keyframes realSnow{0%{transform:translate3d(0,-8vh,0) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translate3d(var(--drift,45px),112vh,0) rotate(480deg);opacity:.25}}
+#seasonDecor .sleighRide{z-index:7;top:11%;font-size:clamp(38px,7vw,64px);text-shadow:0 5px 18px #000}
+#seasonDecor .cornerTree{z-index:6;filter:drop-shadow(0 0 18px #ffd77c99);opacity:1}
+#seasonDecor .gift{z-index:7}
+#seasonDecor .lightString{height:68px;border-top:4px solid #b98b49;filter:drop-shadow(0 3px 8px #0009)}
+#seasonDecor .bulb{width:12px;height:19px;top:7px}
+#seasonDecor .seasonGreeting{display:none}
+#seasonDecor .weddingArch{position:absolute;left:50%;top:16%;transform:translateX(-50%);width:min(94vw,650px);height:68vh;max-height:680px;border:9px solid #d7b77966;border-bottom:0;border-radius:48% 48% 0 0;box-shadow:0 0 0 5px #fff1,inset 0 0 55px #f3d28a18;z-index:0}
+#seasonDecor .weddingArch:before{content:"";position:absolute;inset:12px 12px 0;border:2px solid #f4dba277;border-bottom:0;border-radius:48% 48% 0 0}
+#seasonDecor .archFlowers{position:absolute;top:15%;left:50%;transform:translateX(-50%);font-size:clamp(22px,5vw,38px);white-space:nowrap;letter-spacing:5px;filter:drop-shadow(0 0 10px #f4d68a)}
+#seasonDecor .hangingStar{position:absolute;top:65px;color:#ffe6a6;text-shadow:0 0 12px #ffdf83;animation:starPulse 2s ease-in-out infinite alternate}
+@keyframes starPulse{to{opacity:.35;transform:scale(.72) rotate(35deg)}}
+#seasonDecor .sideGarland{position:absolute;top:20%;font-size:clamp(36px,7vw,65px);line-height:1.5;filter:drop-shadow(0 0 12px #d9b56a)}
+#seasonDecor .sideGarland.left{left:1%}#seasonDecor .sideGarland.right{right:1%}
+#seasonDecor .sparkle{position:absolute;color:#fff1bd;font-size:18px;text-shadow:0 0 12px #ffe7a0;animation:sparkleFloat 4s ease-in-out infinite}
+@keyframes sparkleFloat{50%{transform:translateY(-24px) scale(1.6);opacity:.35}}
+#seasonDecor .snowflake{position:absolute;top:-10vh;color:#fff;font-size:var(--fs);left:var(--left);opacity:var(--op);animation:realSnow var(--time) linear var(--wait) infinite;--drift:var(--dx);filter:drop-shadow(0 0 5px #fff)}
+/* Keep the romantic content readable while seasonal effects pass in front */
+main{z-index:6!important}
+#modal{z-index:20!important}
+#seasonDecor{z-index:5!important}
+@media(max-width:520px){#seasonDecor .weddingArch{top:19%;height:58vh;border-width:5px;opacity:.8}#seasonDecor .sideGarland{font-size:34px;top:26%}#seasonDecor .cornerTree{font-size:75px!important}}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <main><div class="eyebrow">A LITTLE LOVE STORY</div><h1 class="names">Minh Tiến <span style="color:#ff719c">❤️</span> Linh Giang</h1><p class="note">Hai trái tim · Một hành trình · Mãi bên nhau</p>
@@ -182,6 +210,20 @@ function seasonalCelebration(){
  const label=document.createElement('div');label.className='seasonGreeting';label.textContent=greeting;const main=document.querySelector('main');main.insertBefore(label,main.firstChild);
 }
 seasonalCelebration();
+
+function addWeddingChristmasEffects(){
+ if(document.body.dataset.season!=='christmas')return;
+ const root=document.getElementById('seasonDecor');if(!root)return;
+ const arch=document.createElement('div');arch.className='weddingArch';root.appendChild(arch);
+ const flowers=document.createElement('div');flowers.className='archFlowers';flowers.textContent='🌹 ✨ 🤍 ✨ 🌹';root.appendChild(flowers);
+ for(const side of ['left','right']){const garland=document.createElement('div');garland.className='sideGarland '+side;garland.textContent='🌿\n✨\n🌹\n✨\n🌿';root.appendChild(garland)}
+ for(let i=0;i<18;i++){const s=document.createElement('span');s.className='hangingStar';s.textContent=i%3===0?'❄':'✦';s.style.left=(3+i*5.4)+'%';s.style.animationDelay=(Math.random()*2)+'s';root.appendChild(s)}
+ for(let i=0;i<85;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=['❄','❅','✧','·'][i%4];f.style.setProperty('--left',Math.random()*100+'%');f.style.setProperty('--fs',(8+Math.random()*19)+'px');f.style.setProperty('--op',(.35+Math.random()*.65));f.style.setProperty('--time',(7+Math.random()*12)+'s');f.style.setProperty('--wait',(-Math.random()*18)+'s');f.style.setProperty('--dx',(-55+Math.random()*110)+'px');root.appendChild(f)}
+ for(let i=0;i<24;i++){const p=document.createElement('span');p.className='sparkle';p.textContent='✦';p.style.left=Math.random()*100+'%';p.style.top=(15+Math.random()*75)+'%';p.style.animationDelay=(Math.random()*4)+'s';root.appendChild(p)}
+ const greeting=document.querySelector('.seasonGreeting');if(greeting)greeting.textContent='MERRY CHRISTMAS · MINH TIẾN ❤️ LINH GIANG';
+}
+addWeddingChristmasEffects();
+
 
 loadPhotos();loadLyrics();
 </script></body></html>
