@@ -7,29 +7,37 @@
 <main class="wrap"><section class="panel"><h3>▶ NOW PLAYING.exe</h3><div id="yt" class="video"></div><div class="actions"><button id="play">▶ PHÁT NHẠC & CHẠY CODE</button><span id="status">Đang tải trình phát…</span></div><div class="track"><div id="bar"></div></div></section>
 <section class="editor"><div class="edhead"><span>● ● ● &nbsp; lyrics.js</span><span id="clock">00:00</span></div><div id="code"></div></section><p class="hint">LED RGB 7 màu · Lời bài hát cuộn theo nhạc. Nhấn phát để bắt đầu.</p></main><footer>DESIGNED BY DEV TIẾN · RGB NEON TERMINAL EDITION</footer>
 <script>
-const ID='7PfI2Cxf61E';let player,ready=false;
-const lyrics=[]; // Thêm lời bài hát có mốc thời gian tại đây: {time: giây, text: "câu hát"}
-function renderLyrics(t){
- const box=document.getElementById('code');
- if(!lyrics.length){
-  box.innerHTML='<div class="lyric active">♫ LỜI BÀI HÁT SẼ HIỆN Ở ĐÂY ♫</div><div class="lyric">Đang chờ dữ liệu lời có mốc thời gian</div><div class="lyric">Gửi file .lrc để đồng bộ từng câu</div>';
-  return;
+const ID='7PfI2Cxf61E';let player,ready=false,lyrics=[];
+const box=document.getElementById('code');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function message(s){box.innerHTML='<div class="lyric active">'+esc(s)+'</div><div class="lyric">Bật CC trên trình phát nếu video có phụ đề.</div>'}
+async function loadCaptions(){
+ const langs=['vi','en'];
+ for(const lang of langs)for(const kind of ['','&kind=asr']){
+  try{const u='https://www.youtube.com/api/timedtext?v='+ID+'&lang='+lang+kind+'&fmt=srv3';
+   const r=await fetch(u);if(!r.ok)continue;
+   const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+   const nodes=[...x.querySelectorAll('text,p')];
+   const found=nodes.map(n=>({time:Number(n.getAttribute('start')||n.getAttribute('t')||0)/(n.hasAttribute('t')?1000:1),text:(n.textContent||'').replace(/\s+/g,' ').trim()})).filter(v=>v.text);
+   if(found.length){lyrics=found;document.getElementById('status').textContent='Đã nhận phụ đề video';return}
+  }catch(e){}
  }
- let active=-1;
- for(let i=0;i<lyrics.length;i++){if(t>=lyrics[i].time)active=i;else break}
- const from=Math.max(0,active-2),to=Math.min(lyrics.length,active+4);
- box.innerHTML=lyrics.slice(from,to).map((l,i)=>'<div class="lyric '+(from+i===active?'active':'')+'">'+escapeHtml(l.text)+'</div>').join('');
- const current=box.querySelector('.active');if(current)current.scrollIntoView({block:'nearest',behavior:'smooth'});
+ message('YouTube không cung cấp phụ đề có thể đọc tự động cho video này.');
+ document.getElementById('status').textContent='Không tìm thấy phụ đề tự động';
 }
-function escapeHtml(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function paint(t){
- let d=player?.getDuration?.()||210,p=Math.min(1,t/d);
- document.getElementById('bar').style.width=(p*100)+'%';
+ const d=player?.getDuration?.()||210;
+ document.getElementById('bar').style.width=(Math.min(1,t/d)*100)+'%';
  document.getElementById('clock').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
- renderLyrics(t);
+ if(!lyrics.length)return;
+ let i=-1;for(let j=0;j<lyrics.length;j++){if(t>=lyrics[j].time)i=j;else break}
+ const from=Math.max(0,i-2),to=Math.min(lyrics.length,i+4);
+ box.innerHTML=lyrics.slice(from,to).map((v,k)=>'<div class="lyric '+(from+k===i?'active':'')+'">'+esc(v.text)+'</div>').join('');
+ const active=box.querySelector('.active');if(active)active.scrollIntoView({block:'nearest'});
 }
-window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:ID,playerVars:{playsinline:1,rel:0},events:{onReady:()=>{ready=true;document.getElementById('status').textContent='Sẵn sàng · nhấn phát'},onStateChange:e=>{document.getElementById('status').textContent=e.data===1?'Đang phát · lời chạy theo nhạc':e.data===2?'Đã tạm dừng':e.data===0?'Đã hết bài':'Sẵn sàng'}}})};
-document.getElementById('play').onclick=()=>{if(!ready){document.getElementById('status').textContent='Đang tải YouTube…';return}if(player.getPlayerState()===1)player.pauseVideo();else player.playVideo()};
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:ID,playerVars:{playsinline:1,rel:0,cc_load_policy:1,cc_lang_pref:'vi'},events:{onReady:()=>{ready=true;document.getElementById('status').textContent='Đang kiểm tra phụ đề…';loadCaptions()},onStateChange:e=>{document.getElementById('status').textContent=e.data===1?'Đang phát':e.data===2?'Đã tạm dừng':e.data===0?'Đã hết bài':'Sẵn sàng'}}})};
+document.getElementById('play').onclick=()=>{if(!ready){document.getElementById('status').textContent='Đang tải trình phát…';return}if(player.getPlayerState()===1)player.pauseVideo();else player.playVideo()};
 setInterval(()=>{if(ready)paint(player.getCurrentTime())},250);
-let s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);paint(0);
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+message('Đang tải phụ đề từ video…');
 </script></body></html>
