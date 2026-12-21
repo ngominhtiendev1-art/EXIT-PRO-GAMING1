@@ -24,6 +24,33 @@ function parseSubtitle(raw){
  }
  return out.sort((a,b)=>a.time-b.time);
 }
+async function loadYoutubeCaptions(){
+ const status=document.getElementById('status');
+ status.textContent='Đang tìm phụ đề có sẵn từ YouTube…';
+ const proxy='https://api.allorigins.win/raw?url=';
+ const endpoint='https://www.youtube.com/api/timedtext?type=list&v='+ID;
+ try{
+  const res=await fetch(proxy+encodeURIComponent(endpoint));
+  if(!res.ok)throw new Error('Không lấy được danh sách phụ đề');
+  const xml=new DOMParser().parseFromString(await res.text(),'text/xml');
+  const tracks=[...xml.querySelectorAll('track')];
+  if(!tracks.length)throw new Error('Video không công khai phụ đề có thể tải tự động');
+  const track=tracks.find(x=>x.getAttribute('lang_code')==='vi')||tracks.find(x=>x.getAttribute('lang_code')?.startsWith('vi'))||tracks[0];
+  const lang=track.getAttribute('lang_code');
+  const kind=track.getAttribute('kind');
+  const url='https://www.youtube.com/api/timedtext?v='+ID+'&lang='+encodeURIComponent(lang)+(kind?'&kind='+encodeURIComponent(kind):'')+'&fmt=srv3';
+  const cap=await fetch(proxy+encodeURIComponent(url));
+  if(!cap.ok)throw new Error('Không tải được phụ đề');
+  const doc=new DOMParser().parseFromString(await cap.text(),'text/xml');
+  const entries=[...doc.querySelectorAll('text')].map(x=>({time:Number(x.getAttribute('start')||0),text:(x.textContent||'').replace(/\\s+/g,' ').trim()})).filter(x=>x.text);
+  if(!entries.length)throw new Error('Nguồn phụ đề trả về rỗng');
+  lyrics=entries;
+  status.textContent='Đã tự tải '+entries.length+' dòng phụ đề ('+lang+'). Nhấn phát nhạc!';
+  message('Đã nạp phụ đề YouTube — nhấn PHÁT NHẠC & CHẠY CODE.');
+ }catch(err){
+  status.textContent=err.message+' · Nếu có file .SRT/.VTT, tải lên bên cạnh.';
+ }
+}
 document.getElementById('subtitleFile').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{const parsed=parseSubtitle(await file.text());
@@ -47,5 +74,5 @@ window.onYouTubeIframeAPIReady=()=>{try{player=new YT.Player('yt',{events:{onRea
 document.getElementById('play').onclick=()=>{if(!ready){const f=document.getElementById('yt');f.contentWindow?.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');document.getElementById('status').textContent='Đã gửi lệnh phát — chạm nút phát trong video nếu iPhone chặn tự phát';return}if(player.getPlayerState()===1)player.pauseVideo();else player.playVideo()};
 setInterval(()=>{if(ready)paint(player.getCurrentTime())},250);
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
-message('Tải file phụ đề .SRT / .VTT để lời chạy khớp theo nhạc.');
+message('Đang thử tự tìm phụ đề YouTube…');loadYoutubeCaptions();
 </script></body></html>
