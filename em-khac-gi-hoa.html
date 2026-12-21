@@ -181,7 +181,7 @@ function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(D
 async function getAsset(key){try{db=db||await openDB();return await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}catch(e){return null}}
 function parseSubs(raw){raw=raw.replace(/^\uFEFF/,'').replace(/\r/g,'').replace(/^WEBVTT[^\n]*\n?/,'');return raw.split(/\n\s*\n/).map(block=>{const lines=block.split('\n').map(x=>x.trim()).filter(Boolean),i=lines.findIndex(x=>x.includes('-->'));if(i<0)return null;const m=lines[i].match(/(?:(\d{2}):)?(\d{2}):(\d{2})[,.](\d{3})/);if(!m)return null;return{time:(m[1]?+m[1]*3600:0)+ +m[2]*60+ +m[3]+ +m[4]/1000,text:lines.slice(i+1).join(' ').replace(/<[^>]+>/g,'')}}).filter(x=>x&&x.text)}
 function addFall(el){const x=Math.random()*96,d=12+Math.random()*15,delay=-Math.random()*d;el.classList.add('fall');el.style.setProperty('--x',x+'%');el.style.setProperty('--dur',d+'s');el.style.setProperty('--delay',delay+'s');document.getElementById('sky').appendChild(el)}
-async function loadPhotos(){const photos=(await getAsset('photos')||[]).slice(0,8);photos.forEach((src,i)=>{const im=new Image();im.src=src;im.alt='Ảnh kỷ niệm';im.className='fall';im.style.setProperty('--x',(i*37%94)+'%');im.style.setProperty('--w',(96+Math.random()*40)+'px');im.style.setProperty('--dur',(13+Math.random()*14)+'s');im.style.setProperty('--delay',(-Math.random()*22)+'s');document.getElementById('sky').appendChild(im)})}
+async function loadPhotos(){const photos=await getAsset('photos')||[];if(!photos.length)return;const sky=document.getElementById('sky'),count=Math.min(photos.length*2,16);for(let i=0;i<count;i++){const im=new Image();im.src=photos[i%photos.length];im.alt='Ảnh kỷ niệm';im.className='fall';im.style.setProperty('--x',(3+Math.random()*90)+'%');im.style.setProperty('--w',(112+Math.random()*52)+'px');im.style.setProperty('--dur',(17+Math.random()*11)+'s');im.style.setProperty('--delay',(-Math.random()*28)+'s');im.style.borderRadius='13px';im.style.objectFit='cover';im.style.objectPosition='center';sky.appendChild(im)}}
 async function loadLyrics(){const raw=await getAsset('subtitles');if(!raw)return;const lines=parseSubs(raw);if(!lines.length)return;let n=0;setInterval(()=>{const v=lines[n++%lines.length],el=document.createElement('div');el.className='fall word';el.textContent=v.text;el.style.setProperty('--x',(Math.random()*65)+'%');el.style.setProperty('--dur','13s');el.style.setProperty('--delay','0s');document.getElementById('sky').appendChild(el);setTimeout(()=>el.remove(),9000)},4200)}
 let heartTimer=null,heartCtx=null;function heartbeat(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;heartCtx=heartCtx||new C();heartCtx.resume();function thump(t,f,d,g){const o=heartCtx.createOscillator(),v=heartCtx.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(38,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(heartCtx.destination);o.start(t);o.stop(t+d+.02)}function beat(){const t=heartCtx.currentTime;thump(t,82,.16,.22);thump(t+.2,68,.19,.16)}beat();clearInterval(heartTimer);heartTimer=setInterval(beat,1050)}catch(e){}}function stopHeartbeat(){clearInterval(heartTimer);heartTimer=null;if(heartCtx)heartCtx.suspend()}
 function updateCounter(){const start=new Date(2026,4,24,0,0,0),now=new Date();let diff=Math.max(0,now-start),s=Math.floor(diff/1000),d=Math.floor(s/86400);s%=86400;document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(Math.floor(s/3600)).padStart(2,'0');document.getElementById('mins').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');document.getElementById('secs').textContent=String(s%60).padStart(2,'0');document.getElementById('fullDate').textContent='Bây giờ: '+now.toLocaleString('vi-VN',{dateStyle:'full',timeStyle:'medium'})}
@@ -347,3 +347,33 @@ main{z-index:6!important;padding-top:clamp(78px,12vh,112px)!important}
  button.addEventListener('click',async()=>{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;if(!on){ctx=ctx||new Audio();await ctx.resume();on=true;tick();timer=setInterval(tick,320);button.textContent='♫ Tắt tiếng mưa';button.setAttribute('aria-pressed','true')}else{on=false;clearInterval(timer);timer=null;if(ctx)await ctx.suspend();button.textContent='♪ Bật tiếng mưa tí tách';button.setAttribute('aria-pressed','false')}});
 })();
 </script>
+
+<style>
+/* Cinematic wedding-hall atmosphere and a continuous memory-photo stream */
+body{
+ background:
+  radial-gradient(ellipse at 50% 8%,rgba(255,224,181,.18),transparent 34%),
+  radial-gradient(ellipse at 8% 48%,rgba(44,103,78,.26),transparent 38%),
+  radial-gradient(ellipse at 92% 48%,rgba(118,67,52,.22),transparent 40%),
+  linear-gradient(180deg,#17251f 0%,#101a17 46%,#090f0d 100%)!important;
+ background-attachment:fixed!important;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  linear-gradient(90deg,transparent 0 8%,rgba(255,226,174,.09) 11%,transparent 22% 78%,rgba(255,226,174,.08) 89%,transparent 92%),
+  radial-gradient(ellipse at 50% 0%,rgba(255,238,205,.16),transparent 58%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 1px,transparent 1px 5px);
+}
+#sky{z-index:5!important}
+#sky img.fall{
+ animation-name:memoryRain!important;animation-timing-function:linear!important;
+ animation-iteration-count:infinite!important;will-change:transform;
+ border:2px solid rgba(255,235,198,.92)!important;
+ box-shadow:0 5px 20px rgba(0,0,0,.48),0 0 12px rgba(244,214,164,.2)!important;
+}
+@keyframes memoryRain{
+ 0%{transform:translate3d(0,-12vh,0) rotate(-5deg)}
+ 100%{transform:translate3d(24px,125vh,0) rotate(8deg)}
+}
+</style>
