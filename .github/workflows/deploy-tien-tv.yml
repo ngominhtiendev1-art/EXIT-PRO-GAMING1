@@ -7,6 +7,7 @@ on:
       - "tien-tv/**"
       - ".github/workflows/deploy-tien-tv.yml"
       - "em-khac-gi-hoa.html"
+      - "admin.html"
   workflow_dispatch:
 
 permissions:
