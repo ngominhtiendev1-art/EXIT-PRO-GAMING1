@@ -322,3 +322,28 @@ main{z-index:6!important;padding-top:clamp(78px,12vh,112px)!important}
 /* PHOTO CLARITY: larger, crisp keepsake photos */
 #sky img.fall{width:var(--w)!important;height:var(--w)!important;object-fit:cover!important;object-position:center!important;border-radius:14px!important;opacity:.98!important;filter:none!important;image-rendering:auto!important;box-shadow:0 3px 12px #0008!important;border:2px solid #f0d59d!important}
 </style>
+
+<style>
+#rainbowScene{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#rainbowScene .rainbow{position:absolute;left:50%;top:clamp(48px,9vh,100px);width:min(82vw,440px);height:min(42vw,220px);transform:translateX(-50%);border-radius:50% 50% 0 0;background:conic-gradient(from 270deg at 50% 100%,#ff405f,#ff9d36,#ffe45b,#68e58a,#52d8ff,#7b79ff,#dc68ff,#ff405f);mask:radial-gradient(ellipse at 50% 100%,transparent 0 57%,#000 59% 63%,transparent 65%);opacity:.72;filter:drop-shadow(0 0 9px #fff6) drop-shadow(0 0 22px #b8a1ff88)}
+#rainbowScene .star{position:absolute;color:#fff7d8;text-shadow:0 0 5px #fff,0 0 13px #ffe7a0,0 0 24px #b8dfff;animation:starGlow 2.8s ease-in-out infinite alternate;will-change:opacity,transform}
+@keyframes starGlow{from{opacity:.3;transform:scale(.7) rotate(0)}to{opacity:1;transform:scale(1.25) rotate(35deg)}}
+#rainLayer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+#rainLayer i{position:absolute;top:-15vh;left:var(--x);height:var(--h);width:1px;background:linear-gradient(transparent,#c8edffcc);opacity:.42;animation:softRain var(--t) linear var(--delay) infinite;will-change:transform}
+@keyframes softRain{to{transform:translate3d(-24px,120vh,0)}}
+#rainToggle{position:fixed;right:14px;bottom:14px;z-index:25;border:1px solid #e8cf9b;background:#102c25ef;color:#fff3d8;border-radius:24px;padding:10px 14px;font:11px system-ui,sans-serif;letter-spacing:.5px;box-shadow:0 4px 15px #0006}
+@media(prefers-reduced-motion:reduce){#rainbowScene .star,#rainLayer i{animation:none!important}}
+</style>
+<div id="rainbowScene" aria-hidden="true"><div class="rainbow"></div></div>
+<div id="rainLayer" aria-hidden="true"></div>
+<button id="rainToggle" type="button" aria-pressed="false">♪ Bật tiếng mưa tí tách</button>
+<script>
+(()=>{
+ const scene=document.getElementById('rainbowScene'),rain=document.getElementById('rainLayer');
+ for(let i=0;i<18;i++){const s=document.createElement('span');s.className='star';s.textContent=i%4===0?'✧':'✦';s.style.left=(4+Math.random()*92)+'%';s.style.top=(7+Math.random()*65)+'%';s.style.fontSize=(9+Math.random()*13)+'px';s.style.animationDelay=(-Math.random()*3)+'s';scene.appendChild(s)}
+ for(let i=0;i<22;i++){const d=document.createElement('i');d.style.setProperty('--x',Math.random()*100+'%');d.style.setProperty('--h',(12+Math.random()*20)+'px');d.style.setProperty('--t',(2.4+Math.random()*2.4)+'s');d.style.setProperty('--delay',(-Math.random()*5)+'s');rain.appendChild(d)}
+ let ctx=null,timer=null,on=false;const button=document.getElementById('rainToggle');
+ function tick(){if(!ctx||ctx.state!=='running')return;const now=ctx.currentTime;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(1250+Math.random()*1100,now);osc.frequency.exponentialRampToValueAtTime(650+Math.random()*350,now+.055);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.018,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.075);osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.08)}
+ button.addEventListener('click',async()=>{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;if(!on){ctx=ctx||new Audio();await ctx.resume();on=true;tick();timer=setInterval(tick,320);button.textContent='♫ Tắt tiếng mưa';button.setAttribute('aria-pressed','true')}else{on=false;clearInterval(timer);timer=null;if(ctx)await ctx.suspend();button.textContent='♪ Bật tiếng mưa tí tách';button.setAttribute('aria-pressed','false')}});
+})();
+</script>
