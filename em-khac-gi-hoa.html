@@ -15,7 +15,7 @@ async function loadCaptions(){
  const langs=['vi','en'];
  for(const lang of langs)for(const kind of ['','&kind=asr']){
   try{const u='https://www.youtube.com/api/timedtext?v='+ID+'&lang='+lang+kind+'&fmt=srv3';
-   const r=await fetch(u);if(!r.ok)continue;
+   let r;try{r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u))}catch(e){continue}if(!r.ok)continue;
    const x=new DOMParser().parseFromString(await r.text(),'text/xml');
    const nodes=[...x.querySelectorAll('text,p')];
    const found=nodes.map(n=>({time:Number(n.getAttribute('start')||n.getAttribute('t')||0)/(n.hasAttribute('t')?1000:1),text:(n.textContent||'').replace(/\s+/g,' ').trim()})).filter(v=>v.text);
