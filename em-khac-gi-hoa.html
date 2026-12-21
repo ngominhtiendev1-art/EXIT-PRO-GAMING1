@@ -105,12 +105,12 @@ const box=document.getElementById('code');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function message(s){box.innerHTML='<div class="lyric active">'+esc(s)+'</div><div class="lyric">Bật CC trên trình phát nếu video có phụ đề.</div>'}
 function parseSubtitle(raw){
- const s=raw.replace(/^\\uFEFF/,'').replace(/\\r/g,'').replace(/^WEBVTT[^\\n]*\\n?/,'');
- const blocks=s.split(/\\n\\s*\\n/);const out=[];
- for(const b of blocks){
-  const lines=b.split('\\n').map(x=>x.trim()).filter(Boolean);
+ const clean=raw.replace(/^\uFEFF/,'').replace(/\r/g,'').replace(/^WEBVTT[^\n]*\n?/,'');
+ const blocks=clean.split(/\n\s*\n/);const out=[];
+ for(const block of blocks){
+  const lines=block.split('\n').map(x=>x.trim()).filter(Boolean);
   const ti=lines.findIndex(x=>x.includes('-->'));if(ti<0)continue;
-  const m=lines[ti].match(/(\\d{2}:)?(\\d{2}):(\\d{2})[,.](\\d{3})/);if(!m)continue;
+  const m=lines[ti].match(/(?:(\d{2}):)?(\d{2}):(\d{2})[,.](\d{3})/);if(!m)continue;
   const sec=(m[1]?parseInt(m[1])*3600:0)+parseInt(m[2])*60+parseInt(m[3])+parseInt(m[4])/1000;
   const text=lines.slice(ti+1).join(' ').replace(/<[^>]+>/g,'').trim();
   if(text)out.push({time:sec,text});
@@ -135,7 +135,7 @@ async function loadYoutubeCaptions(){
   const cap=await fetch(proxy+encodeURIComponent(url));
   if(!cap.ok)throw new Error('Không tải được phụ đề');
   const doc=new DOMParser().parseFromString(await cap.text(),'text/xml');
-  const entries=[...doc.querySelectorAll('text')].map(x=>({time:Number(x.getAttribute('start')||0),text:(x.textContent||'').replace(/\\s+/g,' ').trim()})).filter(x=>x.text);
+  const entries=[...doc.querySelectorAll('text')].map(x=>({time:Number(x.getAttribute('start')||0),text:(x.textContent||'') .replace(/\s+/g,' ').trim()})).filter(x=>x.text);
   if(!entries.length)throw new Error('Nguồn phụ đề trả về rỗng');
   lyrics=entries;
   status.textContent='Đã tự tải '+entries.length+' dòng phụ đề ('+lang+'). Nhấn phát nhạc!';
