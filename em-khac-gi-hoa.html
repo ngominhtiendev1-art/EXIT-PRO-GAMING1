@@ -30,6 +30,48 @@ footer{color:#c6a96b}
 @keyframes christmasTitle{to{background-position:300% 0}}
 @media(prefers-reduced-motion:reduce){.xfall,.xbulb,h1{animation:none!important}}
 
+
+/* FULL CHRISTMAS NIGHT THEME — replace green neon / rainbow look */
+html,body{background:#16070b!important}
+body{
+ color:#fff1e8!important;
+ background:
+   radial-gradient(ellipse at 50% 0%,rgba(171,24,43,.55),transparent 48%),
+   radial-gradient(ellipse at 8% 78%,rgba(120,12,30,.35),transparent 42%),
+   radial-gradient(ellipse at 92% 70%,rgba(30,72,48,.28),transparent 40%),
+   linear-gradient(180deg,#260910 0%,#17080d 45%,#09070a 100%)!important;
+}
+header:before{content:"🎄  ❄️  🎅🏻  ❄️  🎄"!important}
+.tag{color:#f5c66b!important;text-shadow:0 0 10px #b51f36!important}
+h1{
+ background:linear-gradient(90deg,#fff0cf,#e84a5b,#fff7e8,#d7b05e)!important;
+ background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;text-shadow:none!important;animation:christmasTitle 6s linear infinite!important
+}
+.sub,.hint{color:#e5c6b5!important}
+.panel,.editor{
+ background:linear-gradient(145deg,rgba(58,9,19,.97),rgba(19,9,13,.98)) padding-box,
+ conic-gradient(from var(--angle),#9d142b,#e8bd69,#fff0d8,#9d142b) border-box!important;
+ box-shadow:0 8px 30px #0009,0 0 20px #9d142b30!important;
+}
+.panel h3{color:#f4d28e!important}
+.upload{background:#5b1020!important;border:1px solid #e5bd72!important;color:#fff0d0!important}
+button{background:linear-gradient(120deg,#8e1429,#c92d43,#d6a94f)!important;color:#fff8e9!important;box-shadow:0 0 16px #b51f3640!important}
+.edhead{background:#3b0c17!important;border-bottom:1px solid #8d2635!important;color:#f3d79e!important}
+#code{background:transparent!important}
+.lyric{color:#d7b9ad!important}
+.lyric.active{
+ background:linear-gradient(90deg,#fff0d0,#ef6670,#f4d38a)!important;
+ background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;filter:drop-shadow(0 0 8px #d43b4e)!important
+}
+#bar{background:linear-gradient(90deg,#8e1429,#e34c5e,#e8c477)!important;box-shadow:0 0 10px #d43b4e!important}
+.track{background:#3d1820!important}
+footer{color:#b88c79!important}
+#xmas-lights{display:none!important}
+.xbulb{display:none!important}
+@keyframes christmasTitle{to{background-position:220% 0}}
+
 </style></head><body>
 
 <div id="xmas-lights" aria-hidden="true"></div><div id="xmas-fall" aria-hidden="true"></div>
