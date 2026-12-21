@@ -86,6 +86,60 @@ body:before{opacity:.32;background-image:radial-gradient(#ffd9e8 1px,transparent
 .fall{border-color:#ffc2d988;box-shadow:0 8px 28px #ff4e8a55}
 @media(max-width:420px){.heartBtn{width:205px;height:205px}.heart{font-size:116px}}
 
+
+/* SEASONAL LOVE CELEBRATION — Christmas wedding ballroom */
+:root{--xmas-red:#a7193f;--xmas-green:#0d4938;--xmas-gold:#f8d98b}
+html,body{background:#071b18!important;color:#fff8eb}
+body{background:
+ radial-gradient(ellipse at 50% 8%,#285d4b 0%,#153c32 35%,#071b18 78%)!important;
+ min-height:100vh}
+body:before{opacity:.42;background-image:radial-gradient(#ffe8ad 1px,transparent 1px),radial-gradient(#ffffff 1px,transparent 1px);background-size:37px 37px,71px 71px}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,#071b1877,transparent 18%,transparent 82%,#071b1877),radial-gradient(ellipse at 50% 100%,#b68a3b22,transparent 55%)}
+#seasonDecor{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.lightString{position:absolute;top:0;left:-3%;width:106%;height:55px;border-top:3px solid #c69b51;border-radius:0 0 50% 50%;filter:drop-shadow(0 2px 5px #000)}
+.bulb{position:absolute;top:8px;width:10px;height:16px;border-radius:50%;background:#ffe7a0;box-shadow:0 0 8px 3px #ffd56b;animation:twinkle 1.3s infinite alternate}
+.bulb:nth-child(3n){background:#ff6680;box-shadow:0 0 9px 3px #ff536b;animation-delay:.4s}
+.bulb:nth-child(4n){background:#a6f2c4;box-shadow:0 0 9px 3px #6be5a1;animation-delay:.8s}
+@keyframes twinkle{to{opacity:.35;filter:brightness(.7);transform:scale(.8)}}
+.snow{position:absolute;top:-12vh;color:#fff;font-family:Arial,sans-serif;text-shadow:0 0 9px #fff;animation:snowfall linear infinite;opacity:.85}
+@keyframes snowfall{to{transform:translate3d(45px,115vh,0) rotate(220deg)}}
+.santaSleigh{position:absolute;top:13%;left:-35%;font-size:clamp(32px,6vw,55px);white-space:nowrap;filter:drop-shadow(0 5px 8px #0008);animation:sleighRide 24s linear infinite}
+@keyframes sleighRide{0%{transform:translateX(0)}100%{transform:translateX(165vw)}}
+.cornerTree{position:absolute;bottom:0;font-size:clamp(75px,16vw,145px);filter:drop-shadow(0 0 18px #e4c16c66);opacity:.8}
+.cornerTree.left{left:-13px}.cornerTree.right{right:-13px;transform:scaleX(-1)}
+.gift{position:absolute;bottom:12px;font-size:clamp(27px,5vw,44px);filter:drop-shadow(0 4px 8px #0008);animation:giftBob 3s ease-in-out infinite}
+.gift.left{left:clamp(55px,12vw,140px)}.gift.right{right:clamp(55px,12vw,140px);animation-delay:1.2s}
+@keyframes giftBob{50%{transform:translateY(-9px) rotate(4deg)}}
+.seasonGreeting{font:10px system-ui,sans-serif;letter-spacing:4px;color:#f7dca0;margin:0 auto 12px;text-shadow:0 0 15px #e7b95b}
+main{z-index:2;padding-top:clamp(68px,11vh,105px)}
+.eyebrow{color:#f7dfaa}
+.eyebrow:before,.eyebrow:after{background:linear-gradient(90deg,transparent,#e7c47c)}
+.names{font-family:Georgia,serif;font-weight:400;letter-spacing:-1px;color:#fff8eb;text-shadow:0 3px 22px #f2c76a77,0 0 45px #e4a64b55}
+.names span{color:#f3c66f!important;text-shadow:0 0 16px #ffcf6b}
+.note{color:#f4dfc0}
+.heartBtn{width:220px;height:220px;border:1px solid #f2d38a;background:radial-gradient(circle at 50% 35%,#f7d68b 0%,#b83250 25%,#74152f 52%,#153d31 76%);box-shadow:inset 0 8px 25px #fff6,inset 0 -18px 35px #260815aa,0 0 0 9px #f5d78a18,0 0 0 18px #f5d78a0c,0 0 55px #e9b75b66}
+.heart{filter:drop-shadow(0 8px 12px #290615aa) drop-shadow(0 0 20px #ff9b9b)}
+.heartLabel{color:#fff6e6}
+.card{background:linear-gradient(145deg,#174a3beF,#09271feF);border:1px solid #d9b66c;border-radius:25px;box-shadow:0 22px 70px #0009,inset 0 1px #fff4}
+.card:before{border-color:#f3d99944}
+.card h2{color:#f5d994}
+.video{border:1px solid #d9b66c}
+.tip{color:#e8d9c0}
+.play{border:1px solid #f2d58e;background:linear-gradient(135deg,#b52d4e,#7e1836);color:#fff8eb}
+.modalCard{background:radial-gradient(ellipse at top,#28614c,#103326 70%);border:1px solid #f0d18a;box-shadow:0 25px 90px #000b,0 0 40px #e4bc6355,inset 0 1px #fff4}
+.modalCard:before{border-color:#f0d18a55}
+.modalTitle{color:#fff6e8}.date,.unit small,.since{color:#f3dba6}
+.unit{background:#f4dfb20d;border:1px solid #e5c57b66}.unit b{color:#fff8e9;text-shadow:0 0 14px #f2c66c}
+.close{border-color:#f2d38a66;background:#ffffff14}
+.foot{color:#e7cf9f}
+.fall.word{color:#fff2d7;text-shadow:0 0 12px #c33b58,0 2px 18px #0b3026}
+@media(max-width:520px){.cornerTree{font-size:80px;opacity:.48}.gift{bottom:6px}.santaSleigh{top:17%}}
+/* Other dates get their own seasonal palette and particles */
+body[data-season="valentine"]{background:radial-gradient(ellipse at 50% 12%,#9d2459,#4a1238 48%,#170817 90%)!important}
+body[data-season="tet"]{background:radial-gradient(ellipse at 50% 12%,#a92c20,#5c1518 48%,#210b12 90%)!important}
+body[data-season="halloween"]{background:radial-gradient(ellipse at 50% 12%,#633018,#241326 55%,#090911 90%)!important}
+body[data-season="newyear"]{background:radial-gradient(ellipse at 50% 12%,#243d70,#111c3b 55%,#080b1b 90%)!important}
+
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <main><div class="eyebrow">A LITTLE LOVE STORY</div><h1 class="names">Minh Tiến <span style="color:#ff719c">❤️</span> Linh Giang</h1><p class="note">Hai trái tim · Một hành trình · Mãi bên nhau</p>
@@ -105,5 +159,29 @@ let heartTimer=null,heartCtx=null;function heartbeat(){try{const C=window.AudioC
 function updateCounter(){const start=new Date(2026,4,24,0,0,0),now=new Date();let diff=Math.max(0,now-start),s=Math.floor(diff/1000),d=Math.floor(s/86400);s%=86400;document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(Math.floor(s/3600)).padStart(2,'0');document.getElementById('mins').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');document.getElementById('secs').textContent=String(s%60).padStart(2,'0');document.getElementById('fullDate').textContent='Bây giờ: '+now.toLocaleString('vi-VN',{dateStyle:'full',timeStyle:'medium'})}
 setInterval(updateCounter,1000);updateCounter();
 const modal=document.getElementById('modal');document.getElementById('openHeart').onclick=()=>{modal.classList.add('show');heartbeat();updateCounter()};function startMusic(){const f=document.getElementById('yt');try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*')}catch(e){}document.getElementById('playBtn').textContent='♪ ĐÃ GỬI LỆNH PHÁT — CHẠM PLAY NẾU CẦN'}document.getElementById('closeModal').onclick=()=>{modal.classList.remove('show');stopHeartbeat();startMusic()};document.getElementById('playBtn').onclick=startMusic;
+
+function seasonalCelebration(){
+ const now=new Date(),m=now.getMonth()+1,d=now.getDate();
+ let season='wedding',greeting='A LOVE STORY MADE OF MAGIC',icons=['✨','💗','🌹'];
+ if(m===12&&d>=1&&d<=26){season='christmas';greeting='MERRY CHRISTMAS · LOVE IS IN THE AIR';icons=['❄','❅','✧','❄','✦'];}
+ else if((m===2&&d>=10&&d<=16)){season='valentine';greeting='HAPPY VALENTINE’S DAY';icons=['💗','♥','🌹','💕'];}
+ else if((m===1&&d<=3)||(m===12&&d>=27)){season='newyear';greeting='HAPPY NEW YEAR';icons=['✦','✨','🎆','✧'];}
+ else if(m===10&&d>=20){season='halloween';greeting='A LITTLE MAGIC TONIGHT';icons=['🕯','✦','🎃','✨'];}
+ else if((m===1&&d>=20)||(m===2&&d<=9)){season='tet';greeting='XUÂN AN KHANG · VẠN ĐIỀU MAY';icons=['🌸','🏮','✨','🌺'];}
+ document.body.dataset.season=season;
+ const root=document.createElement('div');root.id='seasonDecor';root.setAttribute('aria-hidden','true');
+ if(season==='christmas'){
+  const wire=document.createElement('div');wire.className='lightString';
+  for(let i=0;i<28;i++){const b=document.createElement('i');b.className='bulb';b.style.left=(i*3.7+1)+'%';wire.appendChild(b)}root.appendChild(wire);
+  const sleigh=document.createElement('div');sleigh.className='santaSleigh';sleigh.textContent='🦌　🛷　🎅';root.appendChild(sleigh);
+  for(const side of ['left','right']){const tree=document.createElement('div');tree.className='cornerTree '+side;tree.textContent='🎄';root.appendChild(tree);const gift=document.createElement('div');gift.className='gift '+side;gift.textContent='🎁';root.appendChild(gift)}
+ }else if(season==='tet'){for(let i=0;i<2;i++){const lantern=document.createElement('div');lantern.style.cssText='position:absolute;top:55px;'+(i?'right':'left')+':5%;font-size:48px;filter:drop-shadow(0 0 15px #ffb13b)';lantern.textContent='🏮';root.appendChild(lantern)}}
+ else if(season==='halloween'){const moon=document.createElement('div');moon.style.cssText='position:absolute;top:8%;right:9%;font-size:60px';moon.textContent='🌕';root.appendChild(moon)}
+ for(let i=0;i<55;i++){const p=document.createElement('span');p.className='snow';p.textContent=icons[i%icons.length];p.style.left=(Math.random()*100)+'%';p.style.fontSize=(10+Math.random()*17)+'px';p.style.animationDuration=(8+Math.random()*13)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.opacity=(.35+Math.random()*.6);root.appendChild(p)}
+ document.body.appendChild(root);
+ const label=document.createElement('div');label.className='seasonGreeting';label.textContent=greeting;const main=document.querySelector('main');main.insertBefore(label,main.firstChild);
+}
+seasonalCelebration();
+
 loadPhotos();loadLyrics();
 </script></body></html>
