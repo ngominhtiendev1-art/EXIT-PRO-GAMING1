@@ -5,23 +5,37 @@ on:
     paths:
       - 'ios/DragonWorld/**'
       - '.github/workflows/build-dragonworld-ios.yml'
+permissions:
+  contents: read
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Show Xcode environment
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+      - name: Verify project and scheme
+        run: |
+          test -f ios/DragonWorld/DragonWorld.xcodeproj/project.pbxproj
+          xcodebuild -list -project ios/DragonWorld/DragonWorld.xcodeproj
       - name: Build unsigned app
         run: |
           xcodebuild -project ios/DragonWorld/DragonWorld.xcodeproj -scheme DragonWorld -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
       - name: Package unsigned IPA
         run: |
+          set -e
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/DragonWorld.app Payload/
-          zip -r DragonWorld-unsigned.ipa Payload
+          /usr/bin/zip -qry DragonWorld-unsigned.ipa Payload
+          test -s DragonWorld-unsigned.ipa
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
           name: DragonWorld-unsigned-IPA
           path: DragonWorld-unsigned.ipa
+          if-no-files-found: error
           retention-days: 14
