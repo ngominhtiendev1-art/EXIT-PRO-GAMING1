@@ -1,6 +1,10 @@
 name: Build DragonWorld iOS
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'ios/DragonWorld/**'
+      - '.github/workflows/build-dragonworld-ios.yml'
 jobs:
   build:
     runs-on: macos-14
