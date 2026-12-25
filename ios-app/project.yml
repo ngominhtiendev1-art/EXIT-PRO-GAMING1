@@ -1,0 +1,21 @@
+name: NgocRongOnline
+options:
+  bundleIdPrefix: dev.tien
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  NgocRongOnline:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.tien.ngocrongonline
+        PRODUCT_NAME: NgocRongOnline
+        INFOPLIST_FILE: Support/Info.plist
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        CODE_SIGNING_ALLOWED: "NO"
+        GENERATE_INFOPLIST_FILE: "NO"
