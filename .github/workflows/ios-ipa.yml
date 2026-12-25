@@ -1,0 +1,45 @@
+name: Build unsigned iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios-app/**'
+      - '.github/workflows/ios-ipa.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios-app
+        run: xcodegen generate
+      - name: Build app
+        working-directory: ios-app
+        run: |
+          set -o pipefail
+          xcodebuild -project NgocRongOnline.xcodeproj -scheme NgocRongOnline -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned IPA
+        working-directory: ios-app
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/NgocRongOnline.app"
+          test -d "$APP_PATH"
+          mkdir -p ipa/Payload
+          cp -R "$APP_PATH" ipa/Payload/
+          cd ipa
+          zip -qr ../NgocRongOnline-unsigned.ipa Payload
+      - name: Verify and upload IPA
+        run: |
+          test -s ios-app/NgocRongOnline-unsigned.ipa
+          file ios-app/NgocRongOnline-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NgocRongOnline-unsigned-IPA
+          path: ios-app/NgocRongOnline-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
